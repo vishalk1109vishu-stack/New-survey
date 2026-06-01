@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teen Life Survey | Funngro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #334155;
+            --success: #10b981;
+            --error: #ef4444;
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            --gradient-2: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .progress-container {
+            margin-bottom: 32px;
+            animation: fadeIn 1s ease 0.2s both;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-card);
+            border-radius: 100px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 100px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 40px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-40px); }
+            100% { transform: translateX(40px); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.8s ease 0.3s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .question-number .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .question-text {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .question-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: var(--primary-light);
+            transform: translateX(4px);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .option.selected::before {
+            opacity: 0.05;
+        }
+
+        .option-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .option:hover .option-icon {
+            border-color: var(--primary-light);
+            transform: scale(1.1);
+        }
+
+        .option.selected .option-icon {
+            background: var(--gradient-1);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .option-text {
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .option.selected .option-text {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .checkmark {
+            margin-left: auto;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .option.selected .checkmark {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .checkmark svg {
+            width: 14px;
+            height: 14px;
+            stroke: white;
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 20;
+            stroke-dashoffset: 20;
+            transition: stroke-dashoffset 0.3s ease;
+        }
+
+        .option.selected .checkmark svg {
+            stroke-dashoffset: 0;
+        }
+
+        .option-checkbox .checkmark {
+            border-radius: 6px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            outline: none;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .text-input:focus {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .text-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .slider-container {
+            padding: 20px 0;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .slider-track {
+            position: relative;
+            height: 8px;
+            background: var(--bg-dark);
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+
+        .slider-fill {
+            position: absolute;
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 100px;
+            transition: width 0.3s ease;
+            pointer-events: none;
+        }
+
+        .slider-input {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: transparent;
+            border-radius: 100px;
+            outline: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .slider-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+            border: 3px solid var(--bg-dark);
+            transition: transform 0.2s ease;
+        }
+
+        .slider-input::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .slider-input::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+            border: 3px solid var(--bg-dark);
+            transition: transform 0.2s ease;
+        }
+
+        .slider-input::-moz-range-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .slider-value {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slider-desc {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px 28px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--bg-dark);
+            color: var(--text-secondary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            color: var(--text-primary);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .nav-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+        }
+
+        .nav-dot.active {
+            background: var(--primary);
+            width: 32px;
+            border-radius: 100px;
+        }
+
+        .nav-dot.completed {
+            background: var(--success);
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .results-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-2);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 20px;
+            box-shadow: 0 16px 48px rgba(16, 185, 129, 0.3);
+            animation: bounceIn 0.8s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .results-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .results-subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .summary-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .summary-card:hover {
+            border-color: var(--primary-light);
+            transform: translateX(4px);
+        }
+
+        .summary-question {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-answer {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-answer .emoji {
+            font-size: 24px;
+        }
+
+        .admin-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            touch-action: manipulation;
+        }
+
+        .admin-toggle:hover {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 200;
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+
+        .admin-panel.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .admin-title {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .close-admin {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .close-admin:hover {
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .chart-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bar-label {
+            width: 120px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .bar-track {
+            flex: 1;
+            height: 32px;
+            background: var(--bg-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 8px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+            min-width: 40px;
+        }
+
+        .responses-table {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow-x: auto;
+            margin-bottom: 24px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .table-header, .table-row {
+            display: grid;
+            grid-template-columns: 60px 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 100px;
+            gap: 12px;
+            padding: 16px 20px;
+            align-items: center;
+            min-width: 1000px;
+        }
+
+        .table-header {
+            background: rgba(255, 255, 255, 0.03);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table-row {
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .table-row:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .table-cell {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-light);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--secondary);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti-fall linear forwards;
+            z-index: 300;
+            pointer-events: none;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 { font-size: 28px; }
+            .card { padding: 24px; }
+            .option { padding: 14px 16px; }
+            .option-icon { width: 36px; height: 36px; font-size: 16px; }
+            .slider-value { font-size: 36px; }
+            .bar-label { width: 80px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon" aria-hidden="true">🚀</div>
+                <div class="logo-text">Funngro</div>
+            </div>
+            <h1>Teen Life Survey</h1>
+            <p>Help us understand what matters to you. Your voice shapes the future of teen experiences.</p>
+        </div>
+
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-info">
+                <span id="progressText">Question 1 of 8</span>
+                <span id="progressPercent">12%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 12%"></div>
+            </div>
+        </div>
+
+        <div class="card" id="surveyCard">
+            <div id="questionView">
+                <div class="question-number">
+                    <span class="dot"></span>
+                    <span id="questionNumber">Question 1</span>
+                </div>
+                <div class="question-text" id="questionText">Loading...</div>
+                <div class="question-subtitle" id="questionSubtitle">Select an option to continue</div>
+                <div id="questionContent"></div>
+                
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>
+                        ← Back
+                    </button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+                        Continue →
+                    </button>
+                </div>
+            </div>
+
+            <div id="resultsView" class="hidden">
+                <div class="results-header">
+                    <div class="results-icon" aria-hidden="true">🎉</div>
+                    <div class="results-title">Thank You!</div>
+                    <div class="results-subtitle">Your responses have been recorded. Here's what you shared:</div>
+                </div>
+                <div id="summaryContainer"></div>
+                <div class="button-group" style="margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" onclick="restartSurvey()">Retake Survey</button>
+                    <button type="button" class="btn btn-primary" onclick="shareResults()">Share Results</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-dots" id="navDots"></div>
+    </div>
+
+    <button type="button" class="admin-toggle" onclick="toggleAdmin()" aria-label="Open Admin Panel">📊</button>
+
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <div class="admin-title">📊 Survey Analytics</div>
+            <button type="button" class="close-admin" onclick="toggleAdmin()" aria-label="Close Admin Panel">✕</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-label">Total Responses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statToday">0</div>
+                <div class="stat-label">Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statAvgTime">0m</div>
+                <div class="stat-label">Avg. Completion</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statCompletion">0%</div>
+                <div class="stat-label">Completion Rate</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-title">Top Interests Distribution</div>
+            <div class="bar-chart" id="interestsChart"></div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-title">Sleep Hours Distribution</div>
+            <div class="bar-chart" id="sleepChart"></div>
+        </div>
+
+        <div class="responses-table">
+            <div class="table-header">
+                <div class="table-cell">ID</div>
+                <div class="table-cell">Free Time</div>
+                <div class="table-cell">Stress</div>
+                <div class="table-cell">Sleep</div>
+                <div class="table-cell">Interests</div>
+                <div class="table-cell">Career</div>
+                <div class="table-cell">Challenge</div>
+                <div class="table-cell">Connection</div>
+                <div class="table-cell">Learn</div>
+                <div class="table-cell">Status</div>
+            </div>
+            <div id="tableBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 'freetime',
+                type: 'single',
+                question: "How do you spend most of your free time?",
+                subtitle: "Pick the activity that takes up most of your non-school hours",
+                options: [
+                    { value: 'social', icon: '💬', text: 'Social Media & Chatting' },
+                    { value: 'gaming', icon: '🎮', text: 'Gaming' },
+                    { value: 'sports', icon: '⚽', text: 'Sports & Exercise' },
+                    { value: 'creative', icon: '🎨', text: 'Creative Arts & Music' },
+                    { value: 'reading', icon: '📚', text: 'Reading & Learning' },
+                    { value: 'hanging', icon: '👥', text: 'Hanging out with Friends' }
+                ]
+            },
+            {
+                id: 'stress',
+                type: 'single',
+                question: "What stresses you out the most?",
+                subtitle: "We all have stressors — what's your biggest one?",
+                options: [
+                    { value: 'school', icon: '📖', text: 'School & Grades' },
+                    { value: 'social', icon: '👤', text: 'Social Pressure & Fitting In' },
+                    { value: 'future', icon: '🔮', text: 'Future & Career Uncertainty' },
+                    { value: 'family', icon: '🏠', text: 'Family Expectations' },
+                    { value: 'appearance', icon: '💭', text: 'Appearance & Self-image' },
+                    { value: 'money', icon: '💰', text: 'Money & Financial Worries' }
+                ]
+            },
+            {
+                id: 'sleep',
+                type: 'slider',
+                question: "How many hours do you sleep on average?",
+                subtitle: "Be honest — we won't judge!",
+                min: 4,
+                max: 12,
+                step: 0.5,
+                default: 7,
+                labels: ['4h', '6h', '8h', '10h', '12h'],
+                descriptions: {
+                    4: "That's rough 😴",
+                    5: "Running on fumes",
+                    6: "Typical teen mode",
+                    7: "Not bad",
+                    8: "Healthy balance!",
+                    9: "Living the dream",
+                    10: "Sleep champion",
+                    11: "Hibernation mode",
+                    12: "Absolute legend"
+                }
+            },
+            {
+                id: 'interests',
+                type: 'multi',
+                question: "What are your top interests?",
+                subtitle: "Select all that apply to you",
+                options: [
+                    { value: 'tech', icon: '💻', text: 'Technology & Coding' },
+                    { value: 'art', icon: '🎭', text: 'Art & Design' },
+                    { value: 'music', icon: '🎵', text: 'Music & Performance' },
+                    { value: 'sports', icon: '🏆', text: 'Sports & Fitness' },
+                    { value: 'science', icon: '🔬', text: 'Science & Research' },
+                    { value: 'business', icon: '📈', text: 'Business & Entrepreneurship' },
+                    { value: 'writing', icon: '✍️', text: 'Writing & Content' },
+                    { value: 'gaming', icon: '🕹️', text: 'Gaming & Esports' }
+                ]
+            },
+            {
+                id: 'career',
+                type: 'single',
+                question: "How do you feel about your future career?",
+                subtitle: "The big picture question",
+                options: [
+                    { value: 'excited', icon: '🤩', text: 'Super Excited & Clear' },
+                    { value: 'hopeful', icon: '🌟', text: 'Hopeful but Uncertain' },
+                    { value: 'confused', icon: '🤔', text: 'Completely Confused' },
+                    { value: 'pressured', icon: '😰', text: 'Pressured by Expectations' },
+                    { value: 'optimistic', icon: '🌈', text: 'Optimistic About Options' }
+                ]
+            },
+            {
+                id: 'challenge',
+                type: 'text',
+                question: "What's your biggest challenge right now?",
+                subtitle: "Share as much or as little as you want — your voice matters",
+                placeholder: "I struggle with..."
+            },
+            {
+                id: 'connection',
+                type: 'slider',
+                question: "How connected do you feel with friends?",
+                subtitle: "Rate your sense of belonging and friendship",
+                min: 1,
+                max: 10,
+                step: 1,
+                default: 7,
+                labels: ['Lonely', 'Okay', 'Very Connected'],
+                descriptions: {
+                    1: "Feeling isolated",
+                    2: "Pretty lonely",
+                    3: "Could be better",
+                    4: "Getting there",
+                    5: "Middle ground",
+                    6: "Decent circle",
+                    7: "Good friends",
+                    8: "Strong bonds",
+                    9: "Amazing crew",
+                    10: "Squad goals!"
+                }
+            },
+            {
+                id: 'learn',
+                type: 'single',
+                question: "What would you most like to learn?",
+                subtitle: "If you could master one skill instantly...",
+                options: [
+                    { value: 'money', icon: '💵', text: 'Money Management & Investing' },
+                    { value: 'coding', icon: '👨‍💻', text: 'Coding & App Building' },
+                    { value: 'communication', icon: '🗣️', text: 'Public Speaking & Communication' },
+                    { value: 'creative', icon: '📸', text: 'Creative Skills (Photo/Video/Design)' },
+                    { value: 'leadership', icon: '👑', text: 'Leadership & Team Management' },
+                    { value: 'mental', icon: '🧠', text: 'Mental Health & Self-care' }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = {};
+        let startTime = Date.now();
+
+        function safeStorage(action, key, value) {
+            try {
+                if (action === 'get') return localStorage.getItem(key);
+                if (action === 'set') localStorage.setItem(key, value);
+                if (action === 'parse') return JSON.parse(localStorage.getItem(key) || '[]');
+                if (action === 'remove') localStorage.removeItem(key);
+            } catch (e) {
+                console.warn('Storage unavailable:', e);
+                return action === 'parse' ? [] : null;
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function init() {
+            if (!sessionStorage.getItem('surveyStarted')) {
+                sessionStorage.setItem('surveyStarted', 'true');
+                const started = parseInt(safeStorage('get', 'teenSurveyStarted') || '0') + 1;
+                safeStorage('set', 'teenSurveyStarted', String(started));
+            }
+            renderNavDots();
+            renderQuestion();
+            loadAdminData();
+        }
+
+        function renderNavDots() {
+            const dots = document.getElementById('navDots');
+            dots.innerHTML = questions.map((_, i) => 
+                `<button type="button" class="nav-dot ${i === 0 ? 'active' : ''}" id="dot${i}" onclick="goToQuestion(${i})" aria-label="Go to question ${i + 1}"></button>`
+            ).join('');
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            const content = document.getElementById('questionContent');
+            
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1}`;
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('questionSubtitle').textContent = q.subtitle;
+            
+            updateProgress();
+            updateNavDots();
+            updateButtons();
+
+            if (q.type === 'single') {
+                content.innerHTML = `<div class="options fade-in">${q.options.map(opt => `
+                    <div class="option ${answers[q.id] === opt.value ? 'selected' : ''}" onclick="selectSingle('${q.id}', '${opt.value}')" role="button" tabindex="0" aria-pressed="${answers[q.id] === opt.value}">
+                        <div class="option-icon">${opt.icon}</div>
+                        <div class="option-text">${escapeHtml(opt.text)}</div>
+                        <div class="checkmark">
+                            <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+                        </div>
+                    </div>
+                `).join('')}</div>`;
+            } else if (q.type === 'multi') {
+                const selected = answers[q.id] || [];
+                content.innerHTML = `<div class="options fade-in">${q.options.map(opt => `
+                    <div class="option option-checkbox ${selected.includes(opt.value) ? 'selected' : ''}" onclick="toggleMulti('${q.id}', '${opt.value}')" role="checkbox" tabindex="0" aria-checked="${selected.includes(opt.value)}">
+                        <div class="option-icon">${opt.icon}</div>
+                        <div class="option-text">${escapeHtml(opt.text)}</div>
+                        <div class="checkmark">
+                            <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+                        </div>
+                    </div>
+                `).join('')}</div>`;
+            } else if (q.type === 'slider') {
+                const val = answers[q.id] !== undefined ? answers[q.id] : q.default;
+                const pct = ((val - q.min) / (q.max - q.min)) * 100;
+                const desc = q.descriptions ? (q.descriptions[Math.floor(val)] || q.descriptions[Math.round(val)] || '') : '';
+                
+                content.innerHTML = `
+                    <div class="slider-container fade-in">
+                        <div class="slider-labels">
+                            ${q.labels.map(l => `<span>${escapeHtml(l)}</span>`).join('')}
+                        </div>
+                        <div class="slider-track">
+                            <div class="slider-fill" style="width: ${pct}%"></div>
+                            <input type="range" class="slider-input" min="${q.min}" max="${q.max}" step="${q.step}" 
+                                value="${val}" oninput="updateSlider('${q.id}', this.value)" aria-label="${escapeHtml(q.question)}">
+                        </div>
+                        <div class="slider-value" id="sliderValue">${val}</div>
+                        <div class="slider-desc" id="sliderDesc">${escapeHtml(desc)}</div>
+                    </div>
+                `;
+                if (answers[q.id] === undefined) answers[q.id] = val;
+            } else if (q.type === 'text') {
+                content.innerHTML = `
+                    <textarea class="text-input fade-in" id="textInput" placeholder="${escapeHtml(q.placeholder)}" 
+                        oninput="updateText('${q.id}', this.value)" aria-label="${escapeHtml(q.question)}">${answers[q.id] || ''}</textarea>
+                `;
+            }
+        }
+
+        function selectSingle(qid, value) {
+            answers[qid] = value;
+            renderQuestion();
+            setTimeout(() => nextQuestion(), 400);
+        }
+
+        function toggleMulti(qid, value) {
+            if (!answers[qid]) answers[qid] = [];
+            const idx = answers[qid].indexOf(value);
+            if (idx > -1) answers[qid].splice(idx, 1);
+            else answers[qid].push(value);
+            renderQuestion();
+        }
+
+        function updateSlider(qid, value) {
+            answers[qid] = parseFloat(value);
+            const q = questions.find(q => q.id === qid);
+            const pct = ((value - q.min) / (q.max - q.min)) * 100;
+            const fill = document.querySelector('.slider-fill');
+            if (fill) fill.style.width = pct + '%';
+            const valEl = document.getElementById('sliderValue');
+            if (valEl) valEl.textContent = value;
+            const descEl = document.getElementById('sliderDesc');
+            if (descEl) {
+                const desc = q.descriptions ? (q.descriptions[Math.floor(value)] || q.descriptions[Math.round(value)] || '') : '';
+                descEl.textContent = desc;
+            }
+            updateButtons();
+        }
+
+        function updateText(qid, value) {
+            answers[qid] = value;
+            updateButtons();
+        }
+
+        function updateProgress() {
+            const pct = Math.round(((currentQuestion + 1) / questions.length) * 100);
+            document.getElementById('progressText').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            document.getElementById('progressPercent').textContent = `${pct}%`;
+            document.getElementById('progressFill').style.width = `${pct}%`;
+        }
+
+        function updateNavDots() {
+            questions.forEach((_, i) => {
+                const dot = document.getElementById(`dot${i}`);
+                if (!dot) return;
+                dot.className = 'nav-dot';
+                if (i === currentQuestion) dot.classList.add('active');
+                else if (answers[questions[i].id] !== undefined) dot.classList.add('completed');
+            });
+        }
+
+        function updateButtons() {
+            const q = questions[currentQuestion];
+            let hasAnswer = false;
+            if (answers[q.id] !== undefined) {
+                if (q.type === 'multi') hasAnswer = answers[q.id].length > 0;
+                else if (q.type === 'text') hasAnswer = answers[q.id].trim().length > 0;
+                else hasAnswer = true;
+            }
+            
+            document.getElementById('nextBtn').disabled = !hasAnswer;
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            
+            document.getElementById('nextBtn').innerHTML = currentQuestion === questions.length - 1 
+                ? 'Finish 🎉' 
+                : 'Continue →';
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                finishSurvey();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function goToQuestion(idx) {
+            if (idx <= currentQuestion || answers[questions[idx].id] !== undefined) {
+                currentQuestion = idx;
+                renderQuestion();
+            }
+        }
+
+        function finishSurvey() {
+            const timeSpent = Math.round((Date.now() - startTime) / 1000);
+            saveResponse(timeSpent);
+            
+            document.getElementById('questionView').classList.add('hidden');
+            const results = document.getElementById('resultsView');
+            results.classList.remove('hidden');
+            results.classList.add('fade-in');
+            document.getElementById('progressContainer').classList.add('hidden');
+            document.getElementById('navDots').classList.add('hidden');
+            
+            renderSummary();
+            createConfetti();
+        }
+
+        function renderSummary() {
+            const container = document.getElementById('summaryContainer');
+            container.innerHTML = questions.map(q => {
+                let answerText = '';
+                let emoji = '';
+                
+                if (q.type === 'single') {
+                    const opt = q.options.find(o => o.value === answers[q.id]);
+                    answerText = opt ? opt.text : answers[q.id];
+                    emoji = opt ? opt.icon : '✓';
+                } else if (q.type === 'multi') {
+                    const selected = answers[q.id] || [];
+                    answerText = selected.map(v => {
+                        const opt = q.options.find(o => o.value === v);
+                        return opt ? opt.text : v;
+                    }).join(', ');
+                    emoji = selected.length > 2 ? '🌟' : '⭐';
+                } else if (q.type === 'slider') {
+                    const val = answers[q.id];
+                    if (q.id === 'connection') {
+                        answerText = `${val}/10`;
+                        emoji = val < 5 ? '💔' : '❤️';
+                    } else {
+                        answerText = `${val} hours`;
+                        emoji = val < 6 ? '😴' : (val > 9 ? '💤' : '⚡');
+                    }
+                } else if (q.type === 'text') {
+                    answerText = answers[q.id] || 'No response';
+                    emoji = '💭';
+                }
+                
+                return `
+                    <div class="summary-card">
+                        <div class="summary-question">
+                            <span>${escapeHtml(q.question)}</span>
+                        </div>
+                        <div class="summary-answer">
+                            <span class="emoji">${emoji}</span>
+                            <span>${escapeHtml(answerText)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function createConfetti() {
+            const colors = ['#6366f1', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899', '#06b6d4'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        function restartSurvey() {
+            currentQuestion = 0;
+            answers = {};
+            startTime = Date.now();
+            document.getElementById('questionView').classList.remove('hidden');
+            document.getElementById('resultsView').classList.add('hidden');
+            document.getElementById('resultsView').classList.remove('fade-in');
+            document.getElementById('progressContainer').classList.remove('hidden');
+            document.getElementById('navDots').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function shareResults() {
+            const text = "I just completed the Funngro Teen Life Survey! 🚀 Check it out and share your voice too.";
+            if (navigator.share) {
+                navigator.share({ title: 'Teen Life Survey', text: text }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Link copied to clipboard!');
+                }).catch(() => {
+                    alert('Thanks for sharing your voice!');
+                });
+            } else {
+                alert('Thanks for sharing your voice!');
+            }
+        }
+
+        function saveResponse(timeSpent) {
+            const responses = safeStorage('parse', 'teenSurveyResponses');
+            const response = {
+                id: responses.length + 1,
+                timestamp: new Date().toISOString(),
+                timeSpent: timeSpent,
+                ...answers
+            };
+            responses.push(response);
+            safeStorage('set', 'teenSurveyResponses', JSON.stringify(responses));
+            loadAdminData();
+        }
+
+        function loadAdminData() {
+            const responses = safeStorage('parse', 'teenSurveyResponses');
+            const started = parseInt(safeStorage('get', 'teenSurveyStarted') || '0');
+            
+            document.getElementById('statTotal').textContent = responses.length;
+            
+            const today = new Date().toDateString();
+            const todayCount = responses.filter(r => new Date(r.timestamp).toDateString() === today).length;
+            document.getElementById('statToday').textContent = todayCount;
+            
+            const avgTime = responses.length ? Math.round(responses.reduce((a, b) => a + (b.timeSpent || 0), 0) / responses.length / 60) : 0;
+            document.getElementById('statAvgTime').textContent = avgTime + 'm';
+            
+            const completionRate = started > 0 ? Math.round((responses.length / started) * 100) : 0;
+            document.getElementById('statCompletion').textContent = completionRate + '%';
+            
+            // Interests chart
+            const interests = {};
+            responses.forEach(r => {
+                (r.interests || []).forEach(i => {
+                    interests[i] = (interests[i] || 0) + 1;
+                });
+            });
+            const interestLabels = {
+                tech: 'Technology', art: 'Art', music: 'Music', sports: 'Sports',
+                science: 'Science', business: 'Business', writing: 'Writing', gaming: 'Gaming'
+            };
+            const maxInterest = Math.max(...Object.values(interests), 1);
+            document.getElementById('interestsChart').innerHTML = Object.entries(interests)
+                .sort((a, b) => b[1] - a[1])
+                .map(([k, v]) => `
+                    <div class="bar-item">
+                        <div class="bar-label">${escapeHtml(interestLabels[k] || k)}</div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: ${(v / maxInterest) * 100}%">${v}</div>
+                        </div>
+                    </div>
+                `).join('') || '<div style="color: var(--text-muted); text-align: center; padding: 20px;">No data yet</div>';
+
+            // Sleep chart
+            const sleepBuckets = { '4-5': 0, '6-7': 0, '8-9': 0, '10+': 0 };
+            responses.forEach(r => {
+                const s = parseFloat(r.sleep) || 0;
+                if (s <= 5) sleepBuckets['4-5']++;
+                else if (s <= 7) sleepBuckets['6-7']++;
+                else if (s <= 9) sleepBuckets['8-9']++;
+                else sleepBuckets['10+']++;
+            });
+            const maxSleep = Math.max(...Object.values(sleepBuckets), 1);
+            document.getElementById('sleepChart').innerHTML = Object.entries(sleepBuckets)
+                .map(([k, v]) => `
+                    <div class="bar-item">
+                        <div class="bar-label">${escapeHtml(k)} hrs</div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: ${(v / maxSleep) * 100}%">${v}</div>
+                        </div>
+                    </div>
+                `).join('');
+
+            // Table
+            const freeTimeLabels = { social: 'Social', gaming: 'Gaming', sports: 'Sports', creative: 'Creative', reading: 'Reading', hanging: 'Friends' };
+            const stressLabels = { school: 'School', social: 'Social', future: 'Future', family: 'Family', appearance: 'Looks', money: 'Money' };
+            const careerLabels = { excited: 'Excited', hopeful: 'Hopeful', confused: 'Confused', pressured: 'Pressured', optimistic: 'Optimistic' };
+            const learnLabels = { money: 'Money', coding: 'Coding', communication: 'Comm', creative: 'Creative', leadership: 'Lead', mental: 'Mental' };
+            
+            const tableBody = document.getElementById('tableBody');
+            if (responses.length === 0) {
+                tableBody.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--text-muted);">No responses yet. Be the first!</div>';
+            } else {
+                tableBody.innerHTML = responses.slice().reverse().map(r => `
+                    <div class="table-row">
+                        <div class="table-cell">#${r.id}</div>
+                        <div class="table-cell">${escapeHtml(freeTimeLabels[r.freetime] || r.freetime || '-')}</div>
+                        <div class="table-cell">${escapeHtml(stressLabels[r.stress] || r.stress || '-')}</div>
+                        <div class="table-cell">${r.sleep || '-'}</div>
+                        <div class="table-cell">${(r.interests || []).length} items</div>
+                        <div class="table-cell">${escapeHtml(careerLabels[r.career] || r.career || '-')}</div>
+                        <div class="table-cell" title="${escapeHtml(r.challenge || '')}">${r.challenge ? escapeHtml(r.challenge.substring(0, 20)) + '...' : '-'}</div>
+                        <div class="table-cell">${r.connection || '-'}</div>
+                        <div class="table-cell">${escapeHtml(learnLabels[r.learn] || r.learn || '-')}</div>
+                        <div class="table-cell"><span class="badge badge-success">Complete</span></div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleAdmin() {
+            document.getElementById('adminPanel').classList.toggle('active');
+        }
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
